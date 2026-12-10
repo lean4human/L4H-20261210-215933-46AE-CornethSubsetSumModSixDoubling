@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the lower endpoint one exceeds the upper endpoint zero, hence the interval is empty and its powerset is a singleton.",
+      "clause": "count-definition",
+      "conclusion": "The filtered finite set has exactly the required subsets, and taking its cardinality gives the sequence value in the entry.",
+      "definitions": "The powerset of the closed interval enumerates exactly the subsets of the first n positive integers. The zero test in residues modulo six is equivalent to ordinary divisibility by six.",
+      "dependencies": "Mathlib supplies finite intervals, powersets, finite sums and the modular cast. The zero-residue interpretation uses additivity of the modular cast.",
+      "hypotheses": "The count is defined at every natural index. The two restrictions on the theorem determine where those counts must double.",
+      "nonvacuity": "The empty subset passes the residue filter at every index. For example the count at two is one, as the entry records.",
+      "quantifiers": "The definition supplies one natural count at every nonnegative index, with a finite subset sum for each powerset member.",
+      "scope_and_credit": "The sequence definition comes from the OEIS A068012 heading. Antti Karttunen is the credited sequence author and David A. Corneth proposed the doubling conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset begins at zero and the first tabulated value is one, agreeing with the singleton powerset and the empty sum.",
+      "clause": "empty-subset-and-zero-index",
+      "conclusion": "The empty subset contributes once at every index and is the entire filtered powerset at zero, giving the initial value one.",
+      "definitions": "The closed natural interval from one to zero is empty. Its powerset consists of the empty subset and the sum over that subset is zero.",
+      "dependencies": "The argument uses the empty closed interval, the finite powerset and zero as the identity for finite addition in residues modulo six.",
+      "hypotheses": "Empty subsets are allowed unconditionally in the count. The theorem asserts the recurrence only at eligible indices above two.",
+      "nonvacuity": "At index zero the empty subset explicitly passes the residue filter. It retains the same zero residue at all larger indices.",
+      "quantifiers": "At each natural index the powerset includes the empty subset. The empty-interval convention applies specifically at index zero.",
+      "scope_and_credit": "This counting convention is part of the definition of Karttunen’s sequence and is represented by the count in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three is the least eligible index. Four fails because its predecessor is three, and indices zero through two fail the strict bound.",
+      "clause": "eligible-indices",
+      "conclusion": "Each index meeting both tests must satisfy the doubling equality. This is an implication over the entire eligible range.",
+      "definitions": "The predecessor is natural subtraction by one, which agrees with ordinary subtraction on the asserted range. The divisor is the natural number three.",
+      "dependencies": "The conditions use natural order, predecessor subtraction on a positive domain and divisibility by three, independently of the subset count.",
+      "hypotheses": "The strict comparison with two and the negation of divisibility of the predecessor match Corneth’s first equation exactly.",
+      "nonvacuity": "Index three exceeds two and its predecessor two is not divisible by three, so both hypotheses can hold jointly.",
+      "quantifiers": "Lean universally binds a natural index. Every integer exceeding two is natural, so the bounds identify the same indices in Lean and the source.",
+      "scope_and_credit": "These are the two hypotheses in the first equation of Corneth’s September 13, 2025 FORMULA contribution. His second equation concerns the residue class excluded here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible equality compares the counts at three and two, which the source table gives as two and one respectively.",
+      "clause": "doubling-identity",
+      "conclusion": "The current count equals two times the preceding count. The right side is precisely that product.",
+      "definitions": "Both sides use the same natural cardinality function, evaluated at the given index on the left and at its predecessor on the right.",
+      "dependencies": "The expression depends on the local zero-residue count and ordinary natural multiplication. The fixed upstream theorem proves the same positive obligation.",
+      "hypotheses": "The equality is conditional on the index being strictly above two and the predecessor failing divisibility by three, as in the original conjecture.",
+      "nonvacuity": "Eligible index three has positive preceding and current counts, so even the smallest eligible index expresses a genuine doubling relation.",
+      "quantifiers": "The equality is required at every natural index satisfying both source restrictions, with no upper bound on the quantified index.",
+      "scope_and_credit": "Corneth posed the equality in 2025. The OEIS later records Kumar’s proof, and Trureturing’s Theorem 1.6 formally proves this exact direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c2498f5ebadddd1258b3ecfcc2ad8eb67bdd1eb8b1ce26dfc73d7005c11c0c9",
+  "repository": "lean4human/L4H-20261210-215933-46AE-CornethSubsetSumModSixDoubling",
+  "reviewer_operation": "site-review-u-_522lse3RJjatkTicvTpXCqn1tdtlAALmUwl5RXIo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry defines the count in its heading and starts the index at zero. Corneth’s dated first formula includes both restrictions and the full doubling equality. The clauses account for the definition, the empty-subset and zero-index conventions, both restrictions, and the equality at every eligible index. The next equation is a separately stated correction recurrence with its own target. Corneth explicitly presents the closed form as conditional on his conjecture and records the bounded check as computational evidence.",
+  "source_digest": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6",
+  "target_id": "proposition"
+}
