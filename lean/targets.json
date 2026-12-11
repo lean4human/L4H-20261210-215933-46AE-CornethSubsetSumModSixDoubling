@@ -24,6 +24,30 @@
           "value": "该恒等式确定了元素和模六为零的子集计数在每三个相邻下标中两个下标的增长规律，覆盖所有满足条件的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the interval is empty, and its unique empty subset has sum zero. The first eligible index is three, with counts two at three and one at two in the OEIS data. Four fails the divisor hypothesis.",
+        "correspondence": {
+          "conclusion": "The zero-residue subset count at the current index equals twice the count at the preceding index. The factor multiplies the preceding count, and the statement follows the same direction and range as Corneth’s first equation.",
+          "correspondence": "The closed interval represents the initial set in the entry and powerset membership represents its subsets. Casting each summand into residues modulo six makes the zero test equivalent to divisibility of the ordinary element sum. Natural subtraction agrees with integer subtraction on the theorem range.",
+          "definitions": "Lean takes the powerset of the closed natural interval from one through the index. It sums each subset in the ring of residues modulo six, filters for zero, and takes the natural cardinality.",
+          "hypotheses": "Each natural index is subject to both implications, first that the index exceeds two and then that three does not divide its predecessor. The hypotheses restrict the index to the zero and two residue classes modulo three above two.",
+          "reviewer": "site-review-u-_522lse3RJjatkTicvTpXCqn1tdtlAALmUwl5RXIo",
+          "scope": "The frozen proposition covers the complete first equation of Corneth’s dated contribution. His second equation at indices congruent to one modulo three is separately numbered. He presents the closed form as a conditional consequence of the conjecture.",
+          "source_statement": "OEIS A068012 defines the sequence as the number of subsets of the first n positive integers whose elements sum to zero modulo six. The first equation in Corneth’s contribution of September 13, 2025 asks for doubling above index two when three does not divide the predecessor."
+        },
+        "dependencies": "The target uses Mathlib natural intervals, finite powersets, finite sums in residues modulo six and cardinality. The fixed upstream theorem unfolds the same count definition and proves the implication uniformly.",
+        "domains": "The index, elements and cardinality are natural numbers. Each subset is finite and each summand is mapped to residues modulo six. The theorem’s indices make ordinary and natural predecessor subtraction agree.",
+        "evidence": {
+          "audit_sha256": "81f4678ed6e09e71261609486cb0b4c9b132971c4bcd61d701ef0cc17667d321",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c2498f5ebadddd1258b3ecfcc2ad8eb67bdd1eb8b1ce26dfc73d7005c11c0c9"
+        },
+        "nonvacuity": "Index three satisfies the strict bound and its predecessor two is not divisible by three. The sequence count is always at least one because the empty subset has residue zero.",
+        "preparer": "site-publication-6b5ea3f29d7a8e9c97b4b152a8de826deff4b61a",
+        "reviewer": "site-review-u-_522lse3RJjatkTicvTpXCqn1tdtlAALmUwl5RXIo",
+        "source_sha256": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6",
+        "target_digest": "6b1cfa9097bcf4a424105c08a41037a437778723f837b7d69ac74458f1e3aeb8"
+      },
       "source": {
         "authors": [
           "David A. Corneth"
@@ -34,7 +58,7 @@
         "revision": "6b5ea3f29d7a8e9c97b4b152a8de826deff4b61a",
         "sha256": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b1cfa9097bcf4a424105c08a41037a437778723f837b7d69ac74458f1e3aeb8"
     }
   }

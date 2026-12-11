@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ count the subsets of $\\{1,\\ldots,n\\}$ whose element sum is divisible by six.\n\n$$a(n)=\\left|\\left\\{S\\subseteq\\{1,\\ldots,n\\}\\;\\middle|\\;\\sum_{s\\in S}s\\equiv0\\pmod{6}\\right\\}\\right|.$$",
+      "id": "count-definition",
+      "lean_fragment": "  let a (n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).powerset.filter fun (s : Finset ℕ) =>\n      (s.sum fun x => (x : ZMod 6)) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty subset is included and has sum zero. The set $\\{1,\\ldots,n\\}$ is empty at $n=0$.",
+      "id": "empty-subset-and-zero-index",
+      "lean_fragment": "    ((Finset.Icc 1 n).powerset.filter fun (s : Finset ℕ) =>\n      (s.sum fun x => (x : ZMod 6)) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>2$ such that $3\\nmid(n-1)$,",
+      "id": "eligible-indices",
+      "lean_fragment": "  ∀ n : ℕ, 2 < n → (¬ 3 ∣ (n - 1)) → a n = 2 * a (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>2$ such that $3\\nmid(n-1)$,\n\n$$a(n)=2a(n-1).$$",
+      "id": "doubling-identity",
+      "lean_fragment": "  ∀ n : ℕ, 2 < n → (¬ 3 ∣ (n - 1)) → a n = 2 * a (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b5ea3f29d7a8e9c97b4b152a8de826deff4b61a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full doubling conjecture. It counts every subset with sum divisible by six and asserts the equality at every index greater than two whose predecessor is not divisible by three.",
+      "credit": "Antti Karttunen introduced the sequence in February 2002. David A. Corneth posed the doubling conjecture in September 2025. In November 2026 the OEIS linked Gaurang Kumar’s proof and recorded his sixth-roots-of-unity argument. The fixed Trureturing Blueprint registers a formal proof of the same conjecture.",
+      "motivation": "The zero-residue subset count records how the subsets of an initial interval are distributed by element sum. Corneth asked whether this count doubles at two of the three possible index residues modulo three once the index exceeds two.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ count the subsets of $\\{1,\\ldots,n\\}$ whose element sum is divisible by six.\n\n$$a(n)=\\left|\\left\\{S\\subseteq\\{1,\\ldots,n\\}\\;\\middle|\\;\\sum_{s\\in S}s\\equiv0\\pmod{6}\\right\\}\\right|.$$\n\nProve that for every integer $n>2$ such that $3\\nmid(n-1)$,\n\n$$a(n)=2a(n-1).$$",
+      "title": "Corneth’s doubling conjecture for OEIS A068012"
+    },
+    "zh": {
+      "contribution": "本命题形式化了完整的翻倍猜想。计数包含元素和能被六整除的所有子集，并要求对每个大于二且前一项下标不被三整除的下标证明翻倍等式。",
+      "credit": "Antti Karttunen 于二〇〇二年二月建立数列，David A. Corneth 于二〇二五年九月提出翻倍猜想。OEIS 于二〇二六年十一月链接了 Gaurang Kumar 的证明，并记载他使用了六次单位根筛。固定版本的 Trureturing Blueprint 登记了同一猜想的形式化证明。",
+      "motivation": "从一开始的整数区间，其子集可以按元素和除以六的余数分类。Corneth 提出猜想，下标大于二时，按下标除以三的余数划分，有两类下标处的零余数子集计数恰为前一项的两倍。",
+      "statement": "对每个非负整数 $n$，令 $a(n)$ 表示 $\\{1,\\ldots,n\\}$ 中元素之和能被六整除的子集个数。\n\n$$a(n)=\\left|\\left\\{S\\subseteq\\{1,\\ldots,n\\}\\;\\middle|\\;\\sum_{s\\in S}s\\equiv0\\pmod{6}\\right\\}\\right|.$$\n\n证明对每个满足 $n>2$ 且 $3\\nmid(n-1)$ 的整数 $n$，都有\n\n$$a(n)=2a(n-1).$$",
+      "title": "Corneth 关于 OEIS A068012 的子集计数翻倍猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215933-46AE-CornethSubsetSumModSixDoubling",
+  "review_scope": {
+    "boundary_cases": "At index zero the interval is empty, and its unique empty subset has sum zero. The first eligible index is three, with counts two at three and one at two in the OEIS data. Four fails the divisor hypothesis.",
+    "correspondence": {
+      "conclusion": "The zero-residue subset count at the current index equals twice the count at the preceding index. The factor multiplies the preceding count, and the statement follows the same direction and range as Corneth’s first equation.",
+      "correspondence": "The closed interval represents the initial set in the entry and powerset membership represents its subsets. Casting each summand into residues modulo six makes the zero test equivalent to divisibility of the ordinary element sum. Natural subtraction agrees with integer subtraction on the theorem range.",
+      "definitions": "Lean takes the powerset of the closed natural interval from one through the index. It sums each subset in the ring of residues modulo six, filters for zero, and takes the natural cardinality.",
+      "hypotheses": "Each natural index is subject to both implications, first that the index exceeds two and then that three does not divide its predecessor. The hypotheses restrict the index to the zero and two residue classes modulo three above two.",
+      "reviewer": "site-review-u-_522lse3RJjatkTicvTpXCqn1tdtlAALmUwl5RXIo",
+      "scope": "The frozen proposition covers the complete first equation of Corneth’s dated contribution. His second equation at indices congruent to one modulo three is separately numbered. He presents the closed form as a conditional consequence of the conjecture.",
+      "source_statement": "OEIS A068012 defines the sequence as the number of subsets of the first n positive integers whose elements sum to zero modulo six. The first equation in Corneth’s contribution of September 13, 2025 asks for doubling above index two when three does not divide the predecessor."
+    },
+    "dependencies": "The target uses Mathlib natural intervals, finite powersets, finite sums in residues modulo six and cardinality. The fixed upstream theorem unfolds the same count definition and proves the implication uniformly.",
+    "domains": "The index, elements and cardinality are natural numbers. Each subset is finite and each summand is mapped to residues modulo six. The theorem’s indices make ordinary and natural predecessor subtraction agree.",
+    "nonvacuity": "Index three satisfies the strict bound and its predecessor two is not divisible by three. The sequence count is always at least one because the empty subset has residue zero.",
+    "preparer": "site-publication-6b5ea3f29d7a8e9c97b4b152a8de826deff4b61a",
+    "reviewer": "site-review-u-_522lse3RJjatkTicvTpXCqn1tdtlAALmUwl5RXIo",
+    "source_sha256": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6",
+    "target_digest": "6b1cfa9097bcf4a424105c08a41037a437778723f837b7d69ac74458f1e3aeb8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David A. Corneth"
+    ],
+    "locator": "OEIS A068012, FORMULA, first equation in David A. Corneth’s contribution dated September 13, 2025",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen introduced the sequence on February 11, 2002. David A. Corneth formulated the conjecture on September 13, 2025. The OEIS entry credits Gaurang Kumar with a written proof on November 29, 2026.",
+    "revision": "6b5ea3f29d7a8e9c97b4b152a8de826deff4b61a",
+    "sha256": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6"
+  },
+  "source_digest": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6",
+  "sources": {
+    "README.md": {
+      "sha256": "3dc916dae465ee7c295cd8c1b7f7160e6f9f9f8dfc96f3e9b46ac4ab2bafb2e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).powerset.filter fun (s : Finset ℕ) =>\n      (s.sum fun x => (x : ZMod 6)) = 0).card\n  ∀ n : ℕ, 2 < n → (¬ 3 ∣ (n - 1)) → a n = 2 * a (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "6b1cfa9097bcf4a424105c08a41037a437778723f837b7d69ac74458f1e3aeb8"
+  },
+  "target_id": "proposition"
+}
